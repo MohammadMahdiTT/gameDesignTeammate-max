@@ -98,6 +98,10 @@ export default function Guide() {
   // اگر هاست فقط index.html را می‌دهد (نه فایل‌های عمومی)، دکمهٔ دانلود پنهان می‌شود
   // و همیشه راه چاپ مرورگر در دسترس است.
   useEffect(() => {
+    if (typeof fetch !== "function") {
+      setHasPdf(false);
+      return;
+    }
     fetch("guide-fa.pdf", { method: "HEAD" })
       .then((r) => setHasPdf(r.ok))
       .catch(() => setHasPdf(false));

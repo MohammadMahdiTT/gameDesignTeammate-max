@@ -21,7 +21,23 @@
     <title>کارگاه لنزها · ابزار طراح بازی</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- این پیام فقط زمانی دیده می‌شود که اسکریپت اجرا نشود (مثلاً وقتی
+           به‌جای خروجی build، فایل منبع سرو شود). React هنگام رندر،
+           محتوای این div را جایگزین می‌کند. -->
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#05060f;color:#e6e9f5;font-family:Vazirmatn,system-ui,sans-serif">
+        <div style="max-width:520px;text-align:center;line-height:2">
+          <div style="font-size:32px">🎲</div>
+          <h1 style="font-size:20px;font-weight:800;margin:12px 0 6px">کارگاه لنزها</h1>
+          <p style="font-size:14px;color:#9aa2c4">در حال بارگذاری…</p>
+          <p style="font-size:13px;color:#69718c;margin-top:16px;border-top:1px solid #232a4e;padding-top:14px">
+            اگر همین پیام مانده و سایت بالا نمی‌آید، یعنی خروجیِ ساخته‌شده سرو نمی‌شود.
+            در ریپو باید فایل <b style="color:#21e0c0">dist/index.html</b> منتشر شود، نه فایل منبع.
+            <br />تنظیم لازم: <b style="color:#21e0c0">Settings → Pages → Source: GitHub Actions</b>
+          </p>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
