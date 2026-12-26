@@ -13,6 +13,10 @@
   --color-gold: #ffc65c;
   --color-lime: #a8ff5c;
   --color-ice: #63d4ff;
+
+  --font-display: "Chakra Petch", "Vazirmatn", sans-serif;
+  --font-latin: "Chakra Petch", ui-monospace, monospace;
+  --doc-scale: 1;
 }
 
 html,
@@ -428,4 +432,119 @@ select.field option {
   main {
     padding: 0 !important;
   }
+}
+
+
+/* =============== استودیوی MDA و سند طراحی =============== */
+.font-display { font-family: var(--font-display); }
+.latin { font-family: var(--font-latin); letter-spacing: 0.02em; }
+
+.doc-sheet {
+  position: relative;
+  background: linear-gradient(180deg, #fdfdfb 0%, #f5f6fa 100%);
+  color: #171c2e;
+  border-radius: 6px;
+  padding: clamp(18px, 3vw, 38px);
+  font-size: calc(13.5px * var(--doc-scale));
+  line-height: 2.05;
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(23, 28, 46, 0.08);
+}
+.doc-sheet::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 7px;
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+  background: linear-gradient(180deg, #7c5cff 0%, #21e0c0 45%, #ff4d9d 100%);
+}
+.doc-sheet h1, .doc-sheet h2, .doc-sheet h3 { font-family: var(--font-display); }
+.doc-kicker {
+  font-family: var(--font-latin);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.62em;
+  color: #6a7390;
+}
+.doc-h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.16em;
+  font-weight: 700;
+  color: #10152a;
+  margin: 26px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid rgba(23, 28, 46, 0.09);
+}
+.doc-h2 .num {
+  font-family: var(--font-latin);
+  font-size: 0.72em;
+  background: #171c2e;
+  color: #fff;
+  border-radius: 5px;
+  padding: 2px 7px;
+  letter-spacing: 0.06em;
+}
+.doc-item {
+  position: relative;
+  padding: 10px 14px 10px 12px;
+  margin: 8px 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 28, 46, 0.07);
+  border-inline-start: 3px solid #7c5cff;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.2s, border-color 0.2s;
+}
+.doc-item:hover {
+  transform: translateY(-2px) translateX(-2px);
+  box-shadow: 0 14px 26px -18px rgba(23, 28, 46, 0.55);
+  border-inline-start-color: #21e0c0;
+}
+.doc-item.is-creative { border-inline-start-color: #ff4d9d; background: rgba(255, 255, 255, 0.8); }
+.doc-item.is-creative:hover { border-inline-start-color: #ffc65c; }
+.doc-note { font-size: 0.82em; color: #5b6379; margin-top: 4px; }
+.doc-chip {
+  font-family: var(--font-latin);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.doc-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.doc-meta > div { border: 1px solid rgba(23, 28, 46, 0.09); border-radius: 8px; padding: 8px 10px; background: rgba(255, 255, 255, 0.6); }
+
+/* نمودار حلقهٔ اصلی */
+.loop-node { transition: transform 0.25s ease; transform-box: fill-box; transform-origin: center; cursor: pointer; }
+.loop-node:hover { transform: scale(1.06); }
+.loop-dash { stroke-dasharray: 5 7; animation: loopflow 1.6s linear infinite; }
+@keyframes loopflow { to { stroke-dashoffset: -24; } }
+.loop-pulse { animation: looppulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes looppulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
+
+.ratio-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; }
+.ratio-bar > span { transition: width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+/* حالت چاپ سند */
+@media print {
+  .no-print, nav, header, #print-hide { display: none !important; }
+  body { background: #fff !important; }
+  .print-full { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .print-plain { background: #fff !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .doc-sheet {
+    box-shadow: none !important;
+    background: #fff !important;
+    border-radius: 0;
+    font-size: 11.4pt;
+    line-height: 1.9;
+    padding: 0 0 0 14px;
+  }
+  .doc-item, .doc-h2, .loop-svg { break-inside: avoid; }
+  .print-page-break { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

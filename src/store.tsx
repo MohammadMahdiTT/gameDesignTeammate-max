@@ -48,7 +48,17 @@ const initialState = (): AppState => ({
     temperature: 0.7,
     language: "fa",
   },
-  ui: { showExtras: true, activeTab: "dashboard", perspective: "optimist", lastLens: null },
+  fonts: {
+    body: "Vazirmatn",
+    display: "Vazirmatn",
+    latin: "Chakra Petch",
+    scale: 1,
+    paper: true,
+    custom: [],
+    google: ["Chakra Petch:wght@400;600;700"],
+  },
+  mdaDocs: [],
+  ui: { showExtras: true, activeTab: "dashboard", perspective: "optimist", lastLens: null, mdaDocId: null },
 });
 
 type Action =
@@ -62,6 +72,9 @@ type Action =
   | { t: "setLLM"; v: Partial<LLMConfig> }
   | { t: "setUI"; v: Partial<AppState["ui"]> }
   | { t: "addLens"; v: Lens }
+  | { t: "addMdaDoc"; v: import("@/types").MdaDoc }
+  | { t: "removeMdaDoc"; id: string }
+  | { t: "setFonts"; v: Partial<import("@/types").FontSettings> }
   | { t: "removeLens"; n: number }
   | { t: "import"; v: AppState }
   | { t: "reset" };
@@ -93,6 +106,12 @@ function reducer(state: AppState, a: Action): AppState {
       return { ...state, analyses: state.analyses.filter((x) => x.id !== a.id) };
     case "clearAnalyses":
       return { ...state, analyses: [] };
+    case "addMdaDoc":
+      return { ...state, mdaDocs: [a.v, ...state.mdaDocs.filter((d) => d.id !== a.v.id)].slice(0, 30) };
+    case "removeMdaDoc":
+      return { ...state, mdaDocs: state.mdaDocs.filter((d) => d.id !== a.id) };
+    case "setFonts":
+      return { ...state, fonts: { ...state.fonts, ...a.v } };
     case "setLLM":
       return { ...state, llm: { ...state.llm, ...a.v } };
     case "setUI":
@@ -125,6 +144,8 @@ function load(): AppState {
       audience: parsed.audience?.length ? parsed.audience : base.audience,
       analyses: parsed.analyses ?? [],
       customLenses: parsed.customLenses ?? [],
+      mdaDocs: parsed.mdaDocs ?? [],
+      fonts: { ...base.fonts, ...parsed.fonts, custom: parsed.fonts?.custom ?? [] },
     };
   } catch {
     return initialState();

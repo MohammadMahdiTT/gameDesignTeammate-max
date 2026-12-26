@@ -111,6 +111,7 @@ export default function Dashboard({ go }: { go: (tab: string) => void }) {
                 🃏 کارت‌های ۱۰۰ لنز
               </Btn>
               <Btn onClick={() => go("workshop")}>🔬 کارگاه تحلیل</Btn>
+              <Btn variant="ghost" onClick={() => go("mda")}>🧪 استودیو MDA</Btn>
             </div>
           </div>
           <div className="w-56 shrink-0 text-center">
@@ -131,6 +132,7 @@ export default function Dashboard({ go }: { go: (tab: string) => void }) {
         <Stat icon="💪" value={health.powers} label="قوت‌های شناسایی‌شده" />
         <Stat icon="🔥" value={health.risks} label="ریسک‌های باز" />
         <Stat icon="👥" value={audience.length} label="قطعه‌های مخاطب" />
+        <Stat icon="🧪" value={state.mdaDocs.length} label="سند MDA ساخته‌شده" />
       </div>
 
       {/* health + perspectives */}

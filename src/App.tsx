@@ -9,6 +9,9 @@ import LensWorkshop from "@/views/LensWorkshop";
 import Report from "@/views/Report";
 import Settings from "@/views/Settings";
 import Guide from "@/views/Guide";
+import MDAStudio from "@/views/MDAStudio";
+import Typography from "@/views/Typography";
+import { bootFonts } from "@/engine/fonts";
 import { cn } from "@/components/ui";
 
 const NAV = [
@@ -18,14 +21,22 @@ const NAV = [
   { id: "audience", label: "مخاطبان", icon: "👥" },
   { id: "lenses", label: "۱۰۰ لنز", icon: "🃏" },
   { id: "workshop", label: "کارگاه تحلیل", icon: "🔬" },
+  { id: "mda", label: "استودیو MDA", icon: "🧪" },
   { id: "report", label: "گزارش", icon: "📊" },
   { id: "guide", label: "راهنما", icon: "📘" },
+  { id: "typography", label: "فونت‌ها", icon: "🔤" },
   { id: "settings", label: "تنظیمات", icon: "⚙️" },
 ];
 
 function Shell() {
   const { state, dispatch, toasts } = useStore();
   const [route, setRoute] = useState(state.ui.activeTab || "dashboard");
+
+  useEffect(() => {
+    bootFonts(state.fonts).catch(() => {});
+    // یک‌بار
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (route !== state.ui.activeTab) dispatch({ t: "setUI", v: { activeTab: route } });
@@ -51,6 +62,10 @@ function Shell() {
         return <LensDeck go={go} />;
       case "workshop":
         return <LensWorkshop lensN={lensN ?? state.ui.lastLens} go={go} />;
+      case "mda":
+        return <MDAStudio go={go} />;
+      case "typography":
+        return <Typography />;
       case "report":
         return <Report />;
       case "guide":

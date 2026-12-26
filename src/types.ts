@@ -139,18 +139,104 @@ export interface LLMConfig {
   language: "fa" | "en";
 }
 
+/* ---------------- استودیوی MDA (مکانیک / داینامیک / استتیک) ---------------- */
+
+export type MdaSource = "steam-api" | "steam-paste" | "local" | "manual" | "ai";
+
+/** پروفایل بازی مرجع که از استیم یا ورودی دستی ساخته می‌شود */
+export interface SteamProfile {
+  appId?: string;
+  title: string;
+  tagline: string; // short_description
+  genres: string[];
+  tags: string[]; // برچسب‌های کاربر استیم
+  categories: string[];
+  reviewSummary?: string; // مثلاً ۹۱٪ از ۴۰٬۰۰۰ بررسی مثبت
+  reviewQuote?: string; // خلاصهٔ متن بررسی‌ها
+  cover?: string; // تصویر کپسول
+  releaseYear?: number;
+  price?: string;
+  developers?: string[];
+  source: MdaSource;
+}
+
+export type MdaOrigin = "adapt" | "creative";
+
+/** یک بند در سند MDA؛ منشأ آن مشخص است (اقتباس یا خلاقیت) */
+export interface MdaItem {
+  text: string;
+  origin: MdaOrigin;
+  note?: string; // چرا / از کجا
+  label?: string; // دستهٔ فرعی: منابع، کنش، اقتصاد، فشار، پاداش…
+}
+
+export interface MdaLoopStage {
+  t: string; // نام مرحله
+  d: string; // توضیح کوتاه
+  ms?: string; // زمان تقریبی
+}
+
+export interface MdaDoc {
+  id: string;
+  createdAt: number;
+  refTitle: string;
+  newTitle: string;
+  adaptRatio: number; // ۷۰
+  seed: number;
+  source: MdaSource;
+  identity: { logline: string; theme: string; mood: string };
+  aesthetics: MdaItem[];
+  dynamics: MdaItem[];
+  mechanics: MdaItem[];
+  loop: {
+    stages: MdaLoopStage[];
+    cycle: string; // طول هر چرخه
+    growth: string; // چه چیزی در هر چرخه عوض می‌شود
+    hook: string; // قلاب ادامه دادن
+  };
+  gaps: string[]; // خلأهایی که ۳۰٪ خلاقیت روی آن‌ها نشسته است
+  risks: string[];
+  questions: string[];
+  prototype: string[]; // پروتوتایپ هفت‌روزه
+  aiRaw?: string;
+}
+
+/* ---------------- فونت‌ها ---------------- */
+
+export interface CustomFont {
+  id: string;
+  family: string; // نام خانوادگی CSS
+  label: string; // نمایشی
+  kind: "fa" | "en";
+  weight: string;
+  sizeKB: number;
+}
+
+export interface FontSettings {
+  body: string; // فونت متن (معمولاً فارسی)
+  display: string; // فونت تیترها
+  latin: string; // فونت متن لاتین/اعداد
+  scale: number; // ضریب اندازهٔ متن سند
+  paper: boolean; // پیش‌نمایش سند روی کاغذ
+  custom: CustomFont[]; // فونت‌های آپلودی
+  google: string[]; // خانواده‌های گوگل‌فونت افزوده‌شده
+}
+
 export interface AppState {
   version: number;
   project: GameProject;
   audience: AudienceSegment[];
   analyses: LensAnalysis[];
   customLenses: Lens[];
+  mdaDocs: MdaDoc[];
+  fonts: FontSettings;
   llm: LLMConfig;
   ui: {
     showExtras: boolean;
     activeTab: string;
     perspective: string;
     lastLens: number | null;
+    mdaDocId: string | null;
   };
 }
 

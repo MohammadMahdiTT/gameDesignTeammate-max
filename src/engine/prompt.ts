@@ -3,13 +3,14 @@ import { CATEGORY_MAP } from "@/data/lensCategories";
 import { PERSPECTIVE_MAP } from "@/data/perspectives";
 import type { SimilarGame } from "@/types";
 
-export type AiTask = "lens" | "similar" | "audience" | "report";
+export type AiTask = "lens" | "similar" | "audience" | "report" | "mda";
 
 export const AI_TASK_LABEL: Record<AiTask, string> = {
   lens: "تحلیل یک لنز",
   similar: "پیدا کردن بازی‌های مشابه",
   audience: "تحلیل مخاطب",
   report: "گزارش کلی طراحی",
+  mda: "تولید سند MDA",
 };
 
 const PLATFORM_LABELS: Record<string, string> = {
@@ -172,6 +173,17 @@ export function buildPrompt(opts: {
       JSON_RULES,
     ].join("\n\n");
     return { system, user };
+  }
+
+  if (task === "mda") {
+    const mdaUser = [
+      base,
+      "## وظیفه",
+      "تو متخصص چارچوب MDA (مکانیک ← داینامیک ← استتیک) از مقالهٔ Hunicke/LeBlanc/Zubek هستی و همزمان طراح ارشد بازی.",
+      "قضاوت تو باید به دادهٔ پروژه و مخاطب هدف گره بخورد؛ اگر داده‌ای غایب است، در همان بند بگو.",
+      "پرامپت کامل وظیفه در ادامه می‌آید؛ فقط JSON معتبر برگردان.",
+    ].join("\n\n");
+    return { system, user: mdaUser };
   }
 
   const user = [
